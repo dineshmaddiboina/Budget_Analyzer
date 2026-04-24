@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+<style>
+body {
+    font-family: Arial;
+    background: linear-gradient(135deg, #e8f5e9, #e3f2fd);
+    margin: 0;
+}
+
+/* container */
+.dashboard-container {
+    padding: 25px;
+}
+
+/* stats */
+.stats-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.stat-card {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    transition: 0.3s;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+}
+
+/* grid */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+/* cards */
+.card {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+/* heading */
+h2 {
+    margin-bottom: 20px;
+}
+</style>
+
+</head>
+<body>
+    <%-include("partials/header1.ejs")  %>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+
+
+
+
+
+
+
+
+
+<div class="dashboard-container">
+
+    <h2>Welcome <%= username %></h2>
+
+    <div class="dashboard-grid">
+        
+        <div class="card">
+            <h3>Category Distribution</h3>
+            <canvas id="pieChart"></canvas>
+        </div>
+
+        <div class="card">
+            <h3>Monthly Expenses</h3>
+            <canvas id="barChart"></canvas>
+        </div>
+
+        <div class="card" style="grid-column: span 2;">
+            <h3>Spending Trend</h3>
+            <canvas id="lineChart"></canvas>
+        </div>
+
+    </div>
+
+</div>
+
+
+
+
+
+
+
+
+
+<script>
+    //  PIE DATA
+    const pieData = <%- JSON.stringify(categoryData) %>;
+    const pieLabels = pieData.map(d => d.category);
+    const pieValues = pieData.map(d => d.total);
+
+    /*new Chart(document.getElementById("pieChart"), {
+        type: 'pie',
+        data: {
+            labels: pieLabels,
+            datasets: [{
+                data: pieValues,
+                backgroundColor: ['red','blue','green','orange','purple']
+            }]
+        }
+    });*/
+    new Chart(document.getElementById("pieChart"), {
+    type: 'pie',
+    data: {
+        labels: pieLabels,
+        datasets: [{
+            data: pieValues,
+            backgroundColor: [
+                '#4CAF50','#2196F3','#FF9800','#9C27B0','#F44336'
+            ]
+        }]
+    },
+    options: {
+        animation: {
+            duration: 1500
+        }
+    }
+    });
+
+    //  BAR DATA
+    const barData = <%- JSON.stringify(monthlyData) %>;
+    const barLabels = barData.map(d => d.month);
+    const barValues = barData.map(d => d.total);
+
+    new Chart(document.getElementById("barChart"), {
+        type: 'bar',
+        data: {
+            labels: barLabels,
+            datasets: [{
+                label: "Monthly Expenses",
+                data: barValues
+            }]
+        },
+        options: {
+        plugins: {
+            legend: { display: false }
+        },
+        scales: {
+            y: { beginAtZero: true }
+        }
+        }
+    });
+
+    //  LINE DATA
+    const lineData = <%- JSON.stringify(trendData) %>;
+    const lineLabels = lineData.map(d => d.expense_date);
+    const lineValues = lineData.map(d => d.amount);
+
+    new Chart(document.getElementById("lineChart"), {
+        type: 'line',
+        data: {
+            labels: lineLabels,
+            datasets: [{
+                label: "Trend",
+                data: lineValues
+            }]
+        }
+    });
+</script>
+
+
+</body>
+</html>

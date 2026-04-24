@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+    body {
+    background: linear-gradient(135deg, #e8f5e9, #f1f8e9, #e3f2fd);
+    min-height: 100vh;
+    }
+    .btn-success:hover {
+        transform: scale(1.02);
+    }
+    
+    .card {
+    transition: all 0.3s ease;
+    }
+
+    .card:hover {
+        transform: translateY(-5px) scale(1.01);
+        box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    }
+    button {
+    transition: all 0.2s ease;
+    }
+
+    button:active {
+        transform: scale(0.96);
+    }
+    input {
+    transition: all 0.3s ease;
+    }
+
+    input:focus {
+        transform: scale(1.02);
+        border-color: #4CAF50;
+    }
+    table tr {
+        transition: 0.2s;
+    }
+
+    table tr:hover {
+        transform: scale(1.01);
+    }
+</style>
+</head>
+<body>
+    <%-include("partials/header1.ejs")  %>
+    <div class="container mt-4">
+
+        <div class="row mb-4 text-center">
+
+    <div class="col-md-4">
+        <div class="card p-3 shadow-sm">
+            <h6>Total Expenses</h6>
+            <h3>₹ <%= total %></h3>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card p-3 shadow-sm">
+            <h6>Monthly Target</h6>
+            <h3>₹ <%= target %></h3>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card p-3 shadow-sm">
+            <h6>Remaining Budget</h6>
+            <h3 style="color:<%= remainingBudget < 0 ? 'red' : 'green' %>">
+                ₹ <%= remainingBudget %>
+            </h3>
+        </div>
+    </div>
+
+        </div>
+
+
+    <div class="card shadow-sm">
+    <div class="card-body">
+
+        <h5 class="mb-3">Your Expenses</h5>
+
+    <table class="table table-hover text-center align-middle">
+            <thead class="table-dark">
+                <tr>
+                    <th>Title</th>
+                    <th>Amount</th>
+                    <th>Category</th>
+                    <th>Date</th>
+                    <th>Delete</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <% data.forEach(element => { %>
+                    <tr>
+                        <td><%= element.title %></td>
+                        <td>₹ <%= element.amount %></td>
+                        <td><%= element.category %></td>
+                        <td><%= new Date(element.expense_date).toLocaleDateString() %></td>
+                        <td>
+                            <form action="/delete/<%= element.id %>" method="POST">
+                                <button class="btn btn-danger btn-sm">Delete</button>
+                            </form>
+                        </td>
+                    </tr>
+                <% }) %>
+            </tbody>
+        </table>
+
+    </div>
+</div>
+
+    
+    </div>
+</body>
+</html>

@@ -1,0 +1,22 @@
+{
+  "name": "real-field-project",
+  "version": "1.0.0",
+  "description": "",
+  "license": "ISC",
+  "author": "dinesh",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "bootstrap": "^5.3.8",
+    "bootstrap-icons": "^1.13.1",
+    "chart.js": "^4.5.1",
+    "ejs": "^4.0.1",
+    "express": "^5.2.1",
+    "express-session": "^1.19.0",
+    "js": "^0.1.0",
+    "pg": "^8.18.0"
+  }
+}

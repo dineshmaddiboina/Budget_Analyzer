@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+</head>
+<body>
+    
+
+
+
+<div class="px-3 py-2 text-bg-dark border-bottom">
+     <div class="container">
+         <div class="d-flex flex-wrap align-items-center justify-content-center justify-content-lg-start"> 
+            <a href="/" class="d-flex align-items-center my-2 my-lg-0 me-lg-auto text-white text-decoration-none"> <svg class="bi me-2" width="40" height="32" role="img" aria-label="Bootstrap"><use xlink:href="#bootstrap"></use></svg> </a> 
+            <ul class="nav col-12 col-lg-auto my-2 justify-content-center my-md-0 text-small"> 
+                <li class="nav-item"> <a href="/home" class="nav-link active"aria-current="page"><%#  <svg class="bi d-block mx-auto mb-1" width="24" height="24" aria-hidden="true"><use xlink:href="#home"></use></svg> %><i class="bi bi-house me-2"></i>Home</a> </li> 
+                <li> <a href="/data" class="nav-link text-white"><%# <svg class="bi d-block mx-auto mb-1" width="24" height="24" aria-hidden="true"><use xlink:href="#speedometer2"></use></svg> %><i class="bi bi-speedometer2 me-2"></i>Data</a> </li> 
+                <li> <a href="/analyze" class="nav-link text-white"> <%# <svg class="bi d-block mx-auto mb-1" width="24" height="24" aria-hidden="true"><use xlink:href="#table"></use></svg> %><i class="bi bi-pie-chart"></i>Analyze</a> </li>
+                <%#<li> <a href="#" class="nav-link text-white">  <svg class="bi d-block mx-auto mb-1" width="24" height="24" aria-hidden="true"><use xlink:href="#grid"></use></svg> Products</a> </li> %>
+              <%#  <li> <a href="#" class="nav-link text-white"> <svg class="bi d-block mx-auto mb-1" width="24" height="24" aria-hidden="true"><use xlink:href="#people-circle"></use></svg> Customers</a> </li>%>
+             </ul>
+             <div class="dropdown"> 
+            <a href="#" class="d-flex align-items-center text-white text-decoration-none dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false"> 
+                <img src="https://github.com/mdo.png" alt="" width="32" height="32" class="rounded-circle me-2"> 
+                <strong><%=username %></strong>
+            </a>
+                 <ul class="dropdown-menu dropdown-menu-dark text-small shadow"> 
+                    <%# <li><a class="dropdown-item" href="#">New project...</a></li> %>
+                    <%#<li><a class="dropdown-item" href="#">Settings</a></li>  %>
+                    <%#<li><a class="dropdown-item" href="#">Profile</a></li>  %>
+                    <%#<li><hr class="dropdown-divider"></li>  %>
+                    <li><a class="dropdown-item" href="/">Sign out</a></li> 
+                    <%# <li><a href="/"><button type="button" class="btn btn-primary">Sign-up</button></a></li> %>
+                </ul> 
+            </div> 
+        </div>
+    </div>
+</div>
+
+
+
+
+
+</body>
+</html>
